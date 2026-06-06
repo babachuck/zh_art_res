@@ -1,0 +1,25 @@
+{
+  "project_name": "ZH Art Asset Manager",
+  "version": "2.0.0",
+  "paths": {
+    "res_root": "/Users/pwrd/zh/GameProject/Assets/Res",
+    "resource_path_xlsx": "/Users/pwrd/svn/excel/develop/ConfigData/Documents/Base/resourcePath.xlsx",
+    "hero_xlsx": "/Users/pwrd/svn/excel/develop/ConfigData/Documents/Hero/hero.xlsx",
+    "data_output": "./data/assets_snapshot.json"
+  },
+  "display": {
+    "design": {
+      "VARIANCE": 5,
+      "MOTION": 3,
+      "DENSITY": 7
+    },
+    "atlas_size_warn_mb": 2,
+    "atlas_size_critical_mb": 3,
+    "skip_categories": ["TestNpc", "Temp", "lzj_test"],
+    "skip_character_dirs": ["Prefab", "TestNpc"]
+  },
+  "cn_name_override": {
+    "hero_aoleiliya_01": "奥蕾莉亚",
+    "hero_phoenix_01": "菲尼克斯"
+  }
+}

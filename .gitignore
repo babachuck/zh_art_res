@@ -1,0 +1,14 @@
+# 生成数据
+data/
+web/data/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

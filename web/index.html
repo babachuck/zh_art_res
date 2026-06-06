@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZH 美术资产管理</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ── Sidebar ── -->
+<aside>
+<div class="sidebar-header">
+  <h2>🎨 美术资产管理</h2>
+  <div class="sub" id="scan-time">加载中...</div>
+</div>
+<div class="sidebar-stats">
+  <div class="stat-item"><span class="count" id="stat-instances">-</span>实例</div>
+  <div class="stat-item"><span class="count" style="color:#d4a843" id="stat-issues">-</span>问题</div>
+</div>
+<nav>
+  <a href="#" data-view="characters" class="active">👤 角色资产</a>
+  <a href="#" data-view="builds">🏗️ 城市建筑</a>
+  <a href="#" data-view="scenes">🌍 场景关卡</a>
+  <a href="#" data-view="atlases">🖼️ UI 图集</a>
+  <a href="#" data-view="fgui">🧩 FGUI 模块</a>
+  <a href="#" data-view="effects">✨ 特效模块</a>
+  <a href="#" data-view="other">📦 其他资产</a>
+  <a href="#" data-view="completeness">📊 完整度排行</a>
+  <a href="#" data-view="issues">⚠️ 合规问题 <span class="badge err" id="badge-issues">-</span></a>
+</nav>
+</aside>
+
+<!-- ── Main ── -->
+<main>
+<div class="topbar">
+  <h1 id="view-title">角色资产</h1>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search" placeholder="搜索资产名称或中文名..." oninput="filterAssets()">
+  </div>
+  <div class="topbar-right" id="scan-info"></div>
+</div>
+<div class="content" id="content"></div>
+</main>
+
+<!-- JS Modules: load order matters -->
+<script src="js/utils.js"></script>
+<script src="js/views/characters.js"></script>
+<script src="js/views/buildings.js"></script>
+<script src="js/views/scenes.js"></script>
+<script src="js/views/atlases.js"></script>
+<script src="js/views/fgui.js"></script>
+<script src="js/views/effects.js"></script>
+<script src="js/views/completeness.js"></script>
+<script src="js/views/issues.js"></script>
+<script src="js/views/other.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
