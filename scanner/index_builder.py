@@ -8,7 +8,6 @@ from collections import defaultdict
 TYPO_FIXES = [
     (re.compile(r"Solider", re.IGNORECASE), "Solider → Soldier"),
     (re.compile(r"phonenix", re.IGNORECASE), "phonenix → phoenix"),
-    (re.compile(r"evilcontroler", re.IGNORECASE), "evilcontroler → evilcontroller"),
 ]
 
 
