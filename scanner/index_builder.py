@@ -18,6 +18,9 @@ def extract_code_from_prefab(prefab_name: str, full_path: str = "") -> str | Non
     if m: return m.group(1)
     m = re.match(r"(hero_\w+_\d+)_", prefab_name)
     if m: return m.group(1)
+    # hero_ayla_01 (裸名，无后缀)
+    m = re.match(r"^(hero_[a-z]+_\d+)$", prefab_name)
+    if m: return m.group(1)
 
     # NPC
     m = re.match(r"(npc_[a-z]+_\d+)_", prefab_name)
@@ -66,7 +69,7 @@ def load_cn_name_index(resource_path_xlsx: str, manual_override: dict = None) ->
         for row in range(begin_row, ws.max_row + 1):
             rid = ws.cell(row, 2).value
             if rid is None:
-                break
+                continue
             path = ws.cell(row, 3).value
             desc = ws.cell(row, 4).value
             if not path or not desc:
@@ -99,8 +102,7 @@ def load_cn_name_index(resource_path_xlsx: str, manual_override: dict = None) ->
     # 手动修正
     if manual_override:
         for code, name in manual_override.items():
-            if code in idx:
-                idx[code] = name
+            idx[code] = name  # 覆盖已有 + 新增未在 xlsx 中的条目
 
     return idx, dict(prefab_map)
 
@@ -162,3 +164,28 @@ def get_prefab_paths(code: str, prefab_map: dict) -> list:
                     paths = v; break
     seen = set()
     return [p for p in paths if not (p in seen or seen.add(p))]
+
+
+def scan_hero_prefabs_from_fs(res_root: str) -> dict:
+    """直接扫描 Character/Prefab/hero/ 下的 .prefab 文件，建立 hero_code → [paths] 映射。
+    用于补充 resourcePath.xlsx 中未包含的英雄预制体路径。
+    返回: {hero_code: [relative_paths]}
+    """
+    import os
+    hero_pf_dir = os.path.join(res_root, "Character", "Prefab", "hero")
+    pf_map: dict[str, list] = defaultdict(list)
+
+    if not os.path.isdir(hero_pf_dir):
+        return dict(pf_map)
+
+    for fname in sorted(os.listdir(hero_pf_dir)):
+        if not fname.endswith(".prefab"):
+            continue
+        stem = fname.rsplit(".", 1)[0]
+        code = extract_code_from_prefab(stem, f"Character/Prefab/hero/{fname}")
+        if code:
+            rel_path = f"Character/Prefab/hero/{fname}"
+            if rel_path not in pf_map[code]:
+                pf_map[code].append(rel_path)
+
+    return dict(pf_map)

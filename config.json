@@ -3,9 +3,11 @@
   "version": "2.0.0",
   "paths": {
     "res_root": "/Users/pwrd/zh/GameProject/Assets/Res",
-    "resource_path_xlsx": "/Users/pwrd/svn/excel/develop/ConfigData/Documents/Base/resourcePath.xlsx",
+    "citysim_root": "/Users/pwrd/zh/GameProject/Assets/CitySimulation",
+    "resource_path_xlsx": "/Users/pwrd/svn/excel/develop/ConfigData/Documents/Common/resourcePath.xlsx",
     "hero_xlsx": "/Users/pwrd/svn/excel/develop/ConfigData/Documents/Hero/hero.xlsx",
-    "data_output": "./data/assets_snapshot.json"
+    "data_output": "./data/assets_snapshot.json",
+    "trend_history": "./data/trend_history.json"
   },
   "display": {
     "design": {
@@ -15,11 +17,241 @@
     },
     "atlas_size_warn_mb": 2,
     "atlas_size_critical_mb": 3,
+    "snapshot_max_age_hours": 24,
     "skip_categories": ["TestNpc", "Temp", "lzj_test"],
     "skip_character_dirs": ["Prefab", "TestNpc"]
   },
   "cn_name_override": {
     "hero_aoleiliya_01": "奥蕾莉亚",
-    "hero_phoenix_01": "菲尼克斯"
+    "hero_phoenix_01": "菲尼克斯",
+    "hero_charlie_01": "查理",
+    "hero_lena_01": "莉娜",
+    "hero_ayla_01": "艾拉",
+    "hero_yas_01": "亚斯",
+    "hero_barock_01": "巴洛克"
+  },
+  "hero_registry": {
+    "hero_charlie_01": "查理",
+    "hero_ayla_01": "艾拉",
+    "hero_phoenix_01": "菲尼克斯",
+    "hero_lena_01": "莉娜",
+    "hero_aoleiliya_01": "奥蕾莉亚",
+    "hero_yas_01": "亚斯",
+    "hero_barock_01": "巴洛克"
+  },
+  "expert_registry": {
+    "engineer": {
+      "cn_name": "技术员",
+      "expected_count": 3,
+      "building_name": "能源中心",
+      "building_prefab": "build_city_power_core"
+    },
+    "fishman": {
+      "cn_name": "渔业专家",
+      "expected_count": 4,
+      "building_name": "鱼肉厂",
+      "building_prefab": "build_city_fishery"
+    },
+    "chef": {
+      "cn_name": "烹饪专家",
+      "expected_count": 4,
+      "building_name": "食堂",
+      "building_prefab": "build_city_dining_hall"
+    },
+    "forester": {
+      "cn_name": "林木专家",
+      "expected_count": 4,
+      "building_name": "锯木厂",
+      "building_prefab": "build_city_sawmill"
+    },
+    "cleanner": {
+      "cn_name": "宿舍管理员",
+      "expected_count": 4,
+      "building_name": "宿舍",
+      "building_prefab": "build_city_living_quarters"
+    },
+    "doctor": {
+      "cn_name": "医生",
+      "expected_count": 4,
+      "building_name": "诊疗室",
+      "building_prefab": "build_city_clinic"
+    },
+    "minstrel": {
+      "cn_name": "音乐家",
+      "expected_count": 4,
+      "building_name": "广场",
+      "building_prefab": "build_city_town_square"
+    },
+    "oilworker": {
+      "cn_name": "石油专家",
+      "expected_count": 4,
+      "building_name": "炼油厂",
+      "building_prefab": "build_city_refinery"
+    },
+    "bartender": {
+      "cn_name": "调酒师",
+      "expected_count": 4,
+      "building_name": "酒馆",
+      "building_prefab": "build_city_tavern"
+    },
+    "instructor": {
+      "cn_name": "教官",
+      "expected_count": 4,
+      "building_name": "兵营",
+      "building_prefab": "build_city_barracks"
+    },
+    "officer": {
+      "cn_name": "军官",
+      "expected_count": 4,
+      "building_name": "校场",
+      "building_prefab": "build_city_drill_ground"
+    },
+    "architect": {
+      "cn_name": "建筑师",
+      "expected_count": 4,
+      "building_name": "建筑师小屋",
+      "building_prefab": "build_city_builder_hut"
+    },
+    "guard": {
+      "cn_name": "仓库哨兵",
+      "expected_count": 4,
+      "building_name": "仓库",
+      "building_prefab": "build_city_supply_depot"
+    },
+    "diplomat": {
+      "cn_name": "外交官",
+      "expected_count": 4,
+      "building_name": "联盟大厅",
+      "building_prefab": "build_city_alliance_hall"
+    },
+    "battlefieldmedic": {
+      "cn_name": "战地医生",
+      "expected_count": 4,
+      "building_name": "战地医院（伤兵）",
+      "building_prefab": "build_city_field_hospital"
+    },
+    "scientist": {
+      "cn_name": "科学家",
+      "expected_count": 4,
+      "building_name": "研究所",
+      "building_prefab": "build_city_tech_lab"
+    }
+  },
+  "building_registry": {
+    "energy_center": "能源中心",
+    "fishery": "鱼肉厂",
+    "dining_hall": "食堂",
+    "coal_factory": "锯木厂",
+    "living_quarters": "宿舍",
+    "survivor_intake": "接待大厅",
+    "clinic": "诊疗室",
+    "plaza": "休闲广场",
+    "iron_ore_plant": "石油厂",
+    "defensive_wall": "防御壁垒",
+    "tavern": "酒馆",
+    "signal_station": "信号站（雷达）",
+    "scout_vehicle": "探测车",
+    "barracks": "兵营",
+    "drill_ground": "校场",
+    "builder_hut": "建筑师小屋",
+    "supply_depot": "仓库",
+    "alliance_hall": "联盟大厅",
+    "field_hospital": "战地医院（伤兵）",
+    "tech_lab": "研究所"
+  },
+  "furniture_name_registry": {
+    "coal_factory": {
+      "001": ["动力锯台", 4],
+      "005": ["工具台", 1],
+      "006": ["烘干机", 1],
+      "007": ["排尘扇", 1],
+      "008": ["休息间", 1],
+      "009": ["储物柜", 1],
+      "010": ["公告牌", 1],
+      "011": ["监理室", 1],
+      "012": ["堆放区", 1],
+      "013": ["暗河码头互动点", 1]
+    },
+    "fishery": {
+      "001": ["处理台", 4],
+      "005": ["工具台", 1],
+      "006": ["除腥换气扇", 1],
+      "007": ["清洗槽", 1],
+      "008": ["储物柜", 1],
+      "009": ["休息间", 1],
+      "010": ["磅秤", 1],
+      "011": ["公告牌", 1],
+      "012": ["专家室", 1],
+      "013": ["冰鲜柜", 1],
+      "014": ["冰洞捕鱼互动点", 1]
+    },
+    "dining_hall": {
+      "001": ["烹饪台", 2],
+      "003": ["餐桌", 4],
+      "007": ["备料台", 1],
+      "008": ["领餐台", 1],
+      "009": ["垃圾桶", 1],
+      "010": ["清洗槽", 1],
+      "011": ["公告牌", 1],
+      "012": ["烤箱", 1],
+      "013": ["美食家专用烹饪台", 1],
+      "014": ["后厨门", 1]
+    },
+    "living_quarters": {
+      "001": ["双人床", 8],
+      "009": ["书桌", 5],
+      "014": ["洗脸台", 4],
+      "018": ["卫生间", 4],
+      "022": ["衣柜", 4],
+      "026": ["水箱", 1],
+      "027": ["热水炉", 1],
+      "028": ["管理员办公桌", 1]
+    },
+    "dormitory_2": {
+      "001": ["双人床", 8],
+      "009": ["书桌", 5],
+      "014": ["洗脸台", 4],
+      "018": ["卫生间", 4],
+      "022": ["衣柜", 4],
+      "026": ["水箱", 1],
+      "027": ["热水炉", 1],
+      "028": ["管理员办公桌", 1]
+    },
+    "iron_ore_plant": {
+      "001": ["提炼釜", 4],
+      "005": ["工具台", 1],
+      "006": ["灌装台", 1],
+      "007": ["排气塔", 1],
+      "008": ["控制台", 1],
+      "009": ["油水分离器", 1],
+      "010": ["休息间", 1],
+      "011": ["储物柜", 1],
+      "012": ["公告牌", 1],
+      "013": ["监理室", 1],
+      "014": ["油田互动点", 1]
+    },
+    "plaza": {
+      "001": ["甜品车", 2],
+      "003": ["长椅", 3],
+      "006": ["解压人偶", 3],
+      "009": ["花坛", 2],
+      "011": ["演奏台", 1],
+      "012": ["升旗台", 1]
+    },
+    "clinic": {
+      "001": ["制药台", 2],
+      "003": ["诊疗舱", 4],
+      "007": ["药剂罐", 1],
+      "008": ["药剂冷藏柜", 1],
+      "009": ["医疗回收桶", 1],
+      "010": ["储物柜", 1],
+      "011": ["洗手池", 1],
+      "012": ["休息椅", 1],
+      "013": ["休息间", 1]
+    }
+  },
+  "building_categories": {
+    "simulation": ["energy_center", "fishery", "dining_hall", "coal_factory", "living_quarters", "survivor_intake", "clinic", "plaza", "iron_ore_plant"],
+    "slg": ["defensive_wall", "tavern", "signal_station", "scout_vehicle", "barracks", "drill_ground", "builder_hut", "supply_depot", "alliance_hall", "field_hospital", "tech_lab"]
   }
 }

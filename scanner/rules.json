@@ -1,0 +1,48 @@
+{
+  "character": {
+    "description": "角色资产命名规则",
+    "pattern": "^(hero|npc|monster|boss)s?_[a-z]+(_[a-z]+)*(_\\d+)?(_(show|low_battle|fight|scene))?$",
+    "examples": ["hero_aoleiliya_01_show", "npc_common_guard", "monster_sword_01"],
+    "forbidden_patterns": ["Chinese_char", "测试", "test_", "Temp_", "^[A-Z]"],
+    "parts_check": {
+      "required_dirs": ["models", "animations", "materials", "textures", "prefab"],
+      "forbidden_files": ["\\.tga$", "\\.psd$"]
+    }
+  },
+  "building": {
+    "description": "建筑资产命名规则",
+    "pattern": "^build_city_[A-Za-z]+(_[A-Za-z]+)*_lv\\d+$",
+    "examples": ["build_city_Energy_center_lv01"],
+    "parts_check": {
+      "required_extensions": [".fbx", ".mat", ".png"],
+      "forbidden_files": ["\\.psd$"]
+    }
+  },
+  "atlas": {
+    "description": "图集命名规则",
+    "pattern": "^[A-Za-z][A-Za-z0-9_]+\\.png$",
+    "forbidden_patterns": ["\\.tga$", "\\_old$", "\\_backup$"]
+  },
+  "effect": {
+    "description": "特效资产命名规则",
+    "pattern": "^[A-Za-z][A-Za-z0-9_/]+$",
+    "forbidden_patterns": ["\\_temp$", "\\_test$"]
+  },
+  "scene": {
+    "description": "场景文件命名规则",
+    "pattern": "^[A-Za-z][A-Za-z0-9_]+$",
+    "parts_check": {
+      "required_dirs": ["Levels", "Model"]
+    }
+  },
+  "general": {
+    "description": "通用命名规则（适用于所有资产）",
+    "forbidden_patterns": [
+      "\\s+",
+      "[\u4e00-\u9fff]",
+      "[\\!@#$%^&*()+=,<>?/|\\[\\]{}]"
+    ],
+    "max_filename_length": 100,
+    "case_convention": "snake_case"
+  }
+}
